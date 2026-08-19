@@ -452,7 +452,7 @@ module _ = struct
     ;;
 
     module _ = struct
-      let make_args = List.init ~f:(const [ "-a"; "1" ]) >> List.concat
+      let make_args = List.init ~f:(const [ "-a"; "1" ]) >>> List.concat
       let print = print ~make_args
 
       let test f n =
@@ -538,7 +538,7 @@ module _ = struct
     end
 
     module _ = struct
-      let make_args = List.init ~f:(Int.succ >> Int.to_string)
+      let make_args = List.init ~f:(Int.succ >>> Int.to_string)
       let print = print ~make_args
 
       let test f n =

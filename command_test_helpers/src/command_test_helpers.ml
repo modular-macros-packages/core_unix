@@ -74,10 +74,10 @@ module Validate_command_line = struct
     | One s -> Ok (Some (Command.Anons.( %: ) s (Command.Arg_type.create ignore)))
     | Many g ->
       let%bind.Or_error anon = of_nested_anon g in
-      Ok (Option.map anon ~f:(Command.Anons.sequence >> unit_anon))
+      Ok (Option.map anon ~f:(Command.Anons.sequence >>> unit_anon))
     | Maybe g ->
       let%bind.Or_error anon = of_nested_anon g in
-      Ok (Option.map anon ~f:(Command.Anons.maybe >> unit_anon))
+      Ok (Option.map anon ~f:(Command.Anons.maybe >>> unit_anon))
     | Concat gs ->
       let%bind.Or_error anons = filter_map_or_error_option gs ~f:of_nested_anon in
       Ok (List.reduce anons ~f:(fun a b -> unit_anon (Command.Anons.t2 a b)))
